@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://oyxcrhp0nn46"]
+
+[ext_resource type="Texture2D" uid="uid://dgfyls2hg5prs" path="res://276 prototype/slash.png" id="1_bf50k"]
+[ext_resource type="Script" uid="uid://ck40r3anvdt0a" path="res://slash.gd" id="1_tocf0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40h41"]
+size = Vector2(20, 128)
+
+[node name="Slash" type="Area2D"]
+collision_mask = 3
+script = ExtResource("1_tocf0")
+
+[node name="SlashColl" type="CollisionShape2D" parent="."]
+position = Vector2(0, -54)
+shape = SubResource("RectangleShape2D_40h41")
+debug_color = Color(0, 0.62352943, 0.5529412, 0.78431374)
+
+[node name="SlashTime" type="Timer" parent="."]
+wait_time = 1.5
+
+[node name="SlashSprite" type="Sprite2D" parent="."]
+position = Vector2(4.7683716e-07, -53.999996)
+scale = Vector2(10, 63.999996)
+texture = ExtResource("1_bf50k")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="SlashTime" to="." method="_on_slash_time_timeout"]

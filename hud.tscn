@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://b42nhmukbrpxn"]
+
+[node name="HUD" type="Node"]
+
+[node name="EnemiesKilledC" type="MarginContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -988.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="EnemiesKilledL" type="Label" parent="EnemiesKilledC"]
+layout_mode = 2
+text = "Enemies Killed:"
+
+[node name="HitComboC" type="MarginContainer" parent="."]
+offset_left = 957.0
+offset_top = 9.0
+offset_right = 1098.0
+offset_bottom = 49.0
+
+[node name="HitComboL" type="Label" parent="HitComboC"]
+layout_mode = 2
+text = "Combo:"
+
+[node name="NextAttackC" type="MarginContainer" parent="."]
+visible = false
+offset_left = 958.0
+offset_top = 57.0
+offset_right = 1053.0
+offset_bottom = 97.0
+
+[node name="NextAttackL" type="Label" parent="NextAttackC"]
+layout_mode = 2
+text = "Next Attack:"
+
+[node name="HealthC" type="MarginContainer" parent="."]
+offset_left = 958.0
+offset_top = 57.0
+offset_right = 1053.0
+offset_bottom = 97.0
+
+[node name="HealthL" type="Label" parent="HealthC"]
+layout_mode = 2
+text = "Next Attack:"
+
+[node name="GameOver" type="MarginContainer" parent="."]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Panel" type="Panel" parent="GameOver"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GameOver"]
+layout_mode = 2
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="UnlockC" type="MarginContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 351.0
+offset_top = 18.0
+offset_right = -356.0
+offset_bottom = 58.0
+grow_horizontal = 2
+
+[node name="UnlockL" type="Label" parent="UnlockC"]
+layout_mode = 2

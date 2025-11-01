@@ -1,0 +1,73 @@
+[gd_scene load_steps=15 format=3 uid="uid://b04f3v4ie0oty"]
+
+[ext_resource type="Script" uid="uid://cyjx1rksftbim" path="res://bomb.gd" id="1_a3tha"]
+[ext_resource type="Texture2D" uid="uid://do32qltcb620a" path="res://276 prototype/b1.png" id="1_r0wls"]
+[ext_resource type="Texture2D" uid="uid://m8mjdooksti5" path="res://276 prototype/b2.png" id="2_a3tha"]
+[ext_resource type="Texture2D" uid="uid://bh6fab2ch068h" path="res://276 prototype/b3.png" id="3_1g03t"]
+[ext_resource type="Texture2D" uid="uid://c66ppnpgkwhwy" path="res://276 prototype/b4.png" id="4_pmxwx"]
+[ext_resource type="Texture2D" uid="uid://begq75urnbpyv" path="res://276 prototype/b5.png" id="5_3x5no"]
+[ext_resource type="Texture2D" uid="uid://diseblcwm0diy" path="res://276 prototype/e1.png" id="6_6vq3x"]
+[ext_resource type="Texture2D" uid="uid://djq5aow7q68pf" path="res://276 prototype/e2.png" id="7_akjo0"]
+[ext_resource type="Texture2D" uid="uid://b0aaj75px745d" path="res://276 prototype/e3.png" id="8_bqlm3"]
+[ext_resource type="Texture2D" uid="uid://be72lhjdk8kbt" path="res://276 prototype/e4.png" id="9_ehatp"]
+[ext_resource type="Texture2D" uid="uid://cylt0yeoxrivu" path="res://icon.svg" id="11_1g03t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j810f"]
+radius = 18.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmxwx"]
+atlas = ExtResource("11_1g03t")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0owin"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_r0wls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_a3tha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1g03t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pmxwx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3x5no")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6vq3x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_akjo0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bqlm3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ehatp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmxwx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="Bomb" type="Area2D"]
+scale = Vector2(2, 2)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_a3tha")
+
+[node name="BombColl" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_j810f")
+disabled = true
+
+[node name="BombSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0owin")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

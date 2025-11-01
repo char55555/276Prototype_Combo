@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6q6o4ej6g116"]
+
+[ext_resource type="Script" uid="uid://be1hhfecjihsj" path="res://gun.gd" id="1_dk5gl"]
+[ext_resource type="Texture2D" uid="uid://cw3t5tpsjtcoy" path="res://276 prototype/bullet.png" id="2_dk5gl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sweqy"]
+radius = 3.75
+height = 7.5
+
+[node name="Gun" type="Area2D"]
+scale = Vector2(4, 4)
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_dk5gl")
+
+[node name="GunColl" type="CollisionShape2D" parent="."]
+position = Vector2(3.4999998, -1.5543122e-14)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_sweqy")
+disabled = true
+
+[node name="GunSprite" type="Sprite2D" parent="."]
+position = Vector2(3.4999998, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_dk5gl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
